@@ -65,6 +65,42 @@
     .scoreboard{grid-template-columns:1fr 1fr}.round{grid-column:1/-1;grid-row:1;order:-1}
   }
   @media(max-width:390px){.keyboard{grid-template-columns:repeat(5,1fr)}.key{padding:10px 2px}}
+
+
+/* ==========================================
+   HUD PADRÃO ESCOLAR — DATA / HORA / OFFLINE
+   ========================================== */
+
+#escolar-datetime-hud {
+    position: fixed;
+    top: 9px;
+    left: 18px;
+    z-index: 10000;
+    font-family: "Courier New", monospace;
+    font-size: 9px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    color: rgba(0, 217, 255, 0.55);
+    white-space: nowrap;
+    pointer-events: none;
+    font-weight: normal;
+}
+
+#escolar-offline-hud {
+    position: fixed;
+    top: 9px;
+    right: 18px;
+    z-index: 10000;
+    font-family: "Courier New", monospace;
+    font-size: 9px;
+    line-height: 1.2;
+    letter-spacing: 2px;
+    color: rgba(0, 255, 157, 0.5);
+    white-space: nowrap;
+    pointer-events: none;
+    font-weight: normal;
+}
+
 </style>
 
 <!-- Início do Botão de Sair Oculto -->
@@ -118,6 +154,12 @@
 </head>
 <body>
 <div class="app">
+
+<!-- HUD PADRÃO ESCOLAR -->
+<div id="escolar-datetime-hud"></div>
+<div id="escolar-offline-hud">SYSTEM // OFFLINE</div>
+<!-- FIM HUD PADRÃO ESCOLAR -->
+
   <section id="home" class="screen active">
     <div class="hero">
       <div class="logo">🎮</div><h1>FORCA EDUCATIVA</h1>
@@ -472,5 +514,38 @@ function showThemesAgain(){show("themes")}
 function confirmExit(){if(confirm("Sair desta partida? O progresso será perdido."))showThemesAgain()}
 atualizarPontos();
 </script>
+
+<!-- RELÓGIO E DATA ESCOLAR -->
+<script>
+(function () {
+    const display = document.getElementById('escolar-datetime-hud');
+
+    if (!display) return;
+
+    function atualizarDataHora() {
+        const agora = new Date();
+
+        const data = agora.toLocaleDateString('pt-BR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+        });
+
+        const hora = agora.toLocaleTimeString('pt-BR', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        });
+
+        display.textContent = data + ' // ' + hora;
+    }
+
+    atualizarDataHora();
+    setInterval(atualizarDataHora, 1000);
+})();
+</script>
+<!-- FIM RELÓGIO E DATA ESCOLAR -->
+
 </body>
 </html>
